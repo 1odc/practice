@@ -1,10 +1,13 @@
-﻿namespace practice
+﻿using System.Text;
+
+namespace practice
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            int[] array1 = { 1, 2, 3, 4, 5, 6, 2, 3 };
+            Console.OutputEncoding = Encoding.UTF8;
+            int[] array1 = { 3, 7, 2, 9, 5, 7, 5 };
             int evenCount = 0;
             int oddCount = 0;
             int uniqueCount = 0;
@@ -30,6 +33,14 @@
             Console.WriteLine("Непарні елементи: " + oddCount);
             Console.WriteLine("Унікальні елементи: " + uniqueCount);
 
+            int number = int.Parse(Console.ReadLine());
+            int lessCount = 0;
+
+            for (int i = 0; i < array1.Length; i++)
+            {
+                if (array1[i] < number) lessCount++;
+            }
+            Console.WriteLine($"Кількість цифр меньших за {number}: {lessCount}");
         }
     }
 }
